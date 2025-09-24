@@ -1,0 +1,41 @@
+{
+  "reportTitle": "Health & Fitness Assessment Report",
+  "sections": [
+    {
+      "title": "Key Body Vitals",
+      "fields": [
+        {
+          "label": "Heart Rate",
+          "path": "$.vitalsMap.vitals.heart_rate",
+          "unit": "bpm"
+        },
+        {
+          "label": "Blood Pressure",
+          "path": "$.vitalsMap.vitals.bp_sys",
+          "secondaryPath": "$.vitalsMap.vitals.bp_dia",
+          "unit": "mmHg",
+          "format": "{value} / {secondaryValue}"
+        }
+      ]
+    },
+    {
+      "title": "Body Composition",
+      "fields": [
+        {
+          "label": "Body Mass Index (BMI)",
+          "path": "$.bodyCompositionData.BMI"
+        }
+      ]
+    },
+    {
+      "title": "Fitness Levels",
+      "fields": [
+        {
+          "label": "Cardiovascular Endurance (Jog Test)",
+          "path": "$.exercises[?(@.id==235)].setList[0].time",
+          "unit": "seconds"
+        }
+      ]
+    }
+  ]
+}
